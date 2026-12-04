@@ -1,0 +1,21 @@
+# Build output and generated reports
+/build/
+/dist/
+*.o
+*.a
+*.so
+
+# Downloaded model weights (manifest is tracked)
+/models/*
+!/models/manifest.yaml
+
+# Runtime logs and audio debug artifacts
+/logs/
+*.log
+*.wav
+
+# Python tooling (download helpers only)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
