@@ -117,6 +117,8 @@ The design accepts that a long Gemma reply will use most of the CPU; audio playb
 
 Primary path: cross-compile on an x86 Ubuntu 24.04 host with the SDK's `linux_aarch64` toolchain and a Raspberry Pi OS sysroot, then copy the install tree and models to the Pi. This is the SDK-documented path and keeps the Pi free for measurement. Secondary path: a native build on the Pi that configures the same preset without the cross toolchain (the `TARGET_OS` flag selects dependency variants, not the compiler). The implementation verifies both and the `readme.md` documents the one that works, with the other as a fallback.
 
+The target Pi is available for native build and smoke tests over SSH: `ssh -o ProxyJump=slonik@213.171.26.59 -p2224 archelephant@localhost` (verified 2026-12-14: Raspberry Pi 5, aarch64, Debian 13 trixie, kernel 6.18.65+rpt-rpi-2712, 4 cores, 16 GB RAM, 48 GB free on `/`, gcc 14.2.0, Python 3.13.5; `cmake` not installed yet; no capture device attached, playback is HDMI only). The Zoran/Nogatech USB audio device (`0573:1573`) is the intended mic but is not currently connected to this Pi.
+
 Layout on the device:
 
 ```
@@ -250,5 +252,5 @@ Rollback: stop the service, repoint `current` to the previous release directory,
 
 ## Open Questions
 
-- **Native build on the Pi** — deferred until the connection parameters are provided. The cross-build remains the primary path; the native build is attempted later with the same preset and becomes the documented default only if it is verified end to end (tasks 2.1–2.2, 8.3).
+- **Native build on the Pi** — connection is available (`ssh -o ProxyJump=slonik@213.171.26.59 -p2224 archelephant@localhost`, Pi 5 16 GB, Debian 13, gcc 14.2.0, cmake missing). Attempt the native build there (task 2.2) after installing build deps; cross-build remains primary until native is verified end to end (tasks 2.1–2.2, 8.3).
 - **CI capacity for release fuzzing** — there are six fuzz targets (config, MCP JSON, prompt rendering, log rotation/serialization, text normalization, WAV framing). At one hour per target the release gate needs about six hours of x86 time. Should that run as one sequential release job, or as six parallel nightly jobs? Either way, all six targets must complete with the full budget before a build is deployable; only the scheduling changes (task 7.11).

@@ -16,7 +16,7 @@
 ## 2. SDK build and startup validation
 
 - [ ] 2.1 Cross-build the SDK with the `linux_aarch64` toolchain and a Pi OS sysroot, and verify `file` reports AArch64 for the host binary and shared libraries
-- [ ] 2.2 Attempt a native build on the Pi with the same preset and no cross toolchain, and record which build path succeeds with the exact commands
+- [ ] 2.2 Install native build deps on the Pi (`ssh -o ProxyJump=slonik@213.171.26.59 -p2224 archelephant@localhost`: cmake, build-essential, ALSA dev, etc. per the SDK), build with the same preset and no cross toolchain, and record which build path succeeds with the exact commands
 - [ ] 2.3 Implement startup validation of model files, audio devices and configuration, and verify a missing or unreadable model aborts with a message naming the file and expected location
 - [ ] 2.4 Verify the service refuses to start when the manifest and the files on disk disagree
 - [ ] 2.5 Unit-test configuration and denylist parsing for valid input, missing keys, unknown keys, oversized values, duplicate keys, invalid glob patterns, path traversal and wrong file permissions, and verify each case follows the specified accept/reject behaviour
