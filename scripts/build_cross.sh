@@ -37,6 +37,8 @@ if [[ "$DRY_RUN" -eq 0 ]]; then
   "$ROOT_DIR/scripts/check_cross_build_env.sh"
 fi
 
+# Tools may live in the unprivileged local prefix created by setup_stand_local.sh.
+export PATH="$HOME/.local/bin:$HOME/.local-cross/root/usr/bin:$PATH"
 # The unprivileged cross toolchain lives under ~/.local-cross/root; its binutils
 # shared libraries are not in the system linker path.
 LOCAL_ROOT="$HOME/.local-cross/root"
