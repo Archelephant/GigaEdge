@@ -36,7 +36,7 @@ WARN_LOGFILE           = "$WARN_LOG"
 GENERATE_HTML          = NO
 GENERATE_LATEX         = NO
 GENERATE_XML           = YES
-XML_OUTPUT             = xml
+XML_OUTPUT             = "$OUT_DIR/xml"
 QUIET                  = YES
 EOF
 
