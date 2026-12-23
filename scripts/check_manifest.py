@@ -150,7 +150,7 @@ def path_size_bytes(path: Path) -> int:
     return total
 
 
-def validate(manifest: dict[str, Any], models_root: Path | None = None) -> list[str]:
+def validate(manifest: dict[str, Any], models_root: Path | None = None, roles: set[str] | None = None) -> list[str]:
     errors: list[str] = []
     if manifest.get('version') != 1:
         errors.append('version must be 1')
@@ -205,10 +205,15 @@ def validate(manifest: dict[str, Any], models_root: Path | None = None) -> list[
         if rev is not None and (not isinstance(rev, str) or not rev.strip()):
             errors.append(f'{ctx}.revision must be null or non-empty string')
 
+        if roles is not None and role not in roles:
+            continue
         if models_root is not None and isinstance(role, str) and isinstance(m.get('source_path'), str) and isinstance(size, int):
             # Downloaded layout is <models_root>/<target_path or role>.
             candidate = models_root / str(m.get('target_path') or role)
-            if candidate.exists():
+            if not candidate.exists():
+                if m.get('required', True):
+                    errors.append(f'{ctx} ({role}) missing required model at {candidate}')
+            else:
                 actual = path_size_bytes(candidate)
                 if abs(actual - size) > tol:
                     errors.append(
@@ -221,11 +226,13 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--manifest', default='models/manifest.yaml')
     ap.add_argument('--models-root', default=None, help='If set, verify actual sizes under this root')
+    ap.add_argument('--roles', default=None, help='Comma-separated role filter (e.g. for partial downloads)')
     ap.add_argument('--json', action='store_true', help='Emit JSON report')
     args = ap.parse_args(argv)
 
     manifest = load_manifest(Path(args.manifest))
-    errors = validate(manifest, Path(args.models_root) if args.models_root else None)
+    roles = set(args.roles.split(',')) if args.roles else None
+    errors = validate(manifest, Path(args.models_root) if args.models_root else None, roles)
     report = {
         'manifest': args.manifest,
         'ok': not errors,

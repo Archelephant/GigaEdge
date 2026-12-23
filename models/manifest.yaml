@@ -53,7 +53,7 @@ models:
     last_updated: "2026-11-26"
     license: "MIT (plus component notices)"
     format: onnx
-    size_bytes: 260661989 # exact HF pinned tree 2026-12-23
+    size_bytes: 279619081 # exact HF pinned tree 2026-12-23 (53 files, clean download verified)
     required: true
 
   - role: llm_home

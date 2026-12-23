@@ -89,7 +89,7 @@ Explicitly excluded: `fst`, `ncnn`, the virtual-house web UI.
 | Wake word «Гига Ёж» | `ai-sage/GigaEdge-Models` `spotter` @ `d73a095e41605a0c943b3058d37b63e62c77fb5f` | 11,345,965 | 2026-11-26 | MIT | 3 files (TFLite + config + meta) |
 | EOU | `ai-sage/GigaEdge-Models` `eou` @ `d73a095` | 2,114,281 | 2026-11-26 | MIT | 3 files (ONNX + config + meta) |
 | ASR GigaAM v4 e2e RNN-T int8 encoder | `ai-sage/GigaEdge-Models` `asr` @ `d73a095` | 248,642,538 | 2026-11-27 | MIT | 6 files (ONNX + weights + config + vocab + meta + license) |
-| TTS VITS (2 RU voices) | `ai-sage/GigaEdge-Models` `tts` @ `d73a095` | 260,661,989 | 2026-11-26 | MIT + component notices | 45 files (ONNX + data + RU text dictionaries + licenses) |
+| TTS VITS (2 RU voices) | `ai-sage/GigaEdge-Models` `tts` @ `d73a095` | 279,619,081 | 2026-11-26 | MIT + component notices | 53 files (ONNX + data + RU text dictionaries + licenses) |
 | Home LLM function_calling Q4_0 | `ai-sage/GigaEdge-LLM` `function_calling` @ `90f4c04fa7611ecec7f8c9294d2055cf5070befc` | 90,581,851 | 2026-11-27 | MIT | GGUF `full-Q4_0` + config + meta; requires SDK-patched llama.cpp |
 | Chat LLM | `google/gemma-4-E2B-it` `gemma-4-E2B-it-QAT-Q4_0.gguf` @ `4adf15748de9e1a0097b6274cee9c15836c41c37` | ~2,813,203,579 (unverified) | 2026-11-03 | Apache-2.0 / Gemma terms | Gated repo: exact filename/bytes pending authenticated download |
 | Denoise (optional) | `ai-sage/GigaEdge-Enhance` `quality48/onnx` @ `f1553bd1859bcef52d0037a0ebe4d17da293548e` | 9,068,688 | 2026-11-25 | MIT | 2 files; optional, resamples 16kHz->48kHz->16kHz |
