@@ -34,7 +34,10 @@ WARN_AS_ERROR          = YES
 WARN_FORMAT            = "\$file:\$line: \$text"
 WARN_LOGFILE           = "$WARN_LOG"
 GENERATE_HTML          = NO
-GENERATE_LATEX         = NO
+# Doxygen 1.9.8 emits false WARN_NO_PARAMDOC warnings when both HTML and LaTeX
+# output are disabled; keep LaTeX output enabled (into OUT_DIR) to avoid that bug.
+GENERATE_LATEX         = YES
+LATEX_OUTPUT           = "$OUT_DIR/latex"
 GENERATE_XML           = YES
 XML_OUTPUT             = "$OUT_DIR/xml"
 QUIET                  = YES

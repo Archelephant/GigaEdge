@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="tool__policy_8hpp" kind="file" language="C++">
+    <compoundname>tool_policy.hpp</compoundname>
+    <includes local="no">cstdint</includes>
+    <includes local="no">string</includes>
+    <includes local="no">vector</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>app/include/gigaedge/tool_policy.hpp</label>
+        <link refid="tool__policy_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cstdint</label>
+      </node>
+      <node id="3">
+        <label>string</label>
+      </node>
+      <node id="4">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structgigaedge_1_1PolicyLoadOptions" prot="public">gigaedge::PolicyLoadOptions</innerclass>
+    <innerclass refid="classgigaedge_1_1ToolPolicy" prot="public">gigaedge::ToolPolicy</innerclass>
+    <innernamespace refid="namespacegigaedge">gigaedge</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdint&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">gigaedge<sp/>{</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>PolicyDecision<sp/>{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/>Allow,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/>DeniedByPolicy,<sp/></highlight></codeline>
+<codeline lineno="15"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="structgigaedge_1_1PolicyLoadOptions" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structgigaedge_1_1PolicyLoadOptions" kindref="compound">PolicyLoadOptions</ref><sp/>{</highlight></codeline>
+<codeline lineno="21" refid="structgigaedge_1_1PolicyLoadOptions_1a110d569545ec6b6fb177ee18e27f0ccb" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="structgigaedge_1_1PolicyLoadOptions_1a110d569545ec6b6fb177ee18e27f0ccb" kindref="member">max_file_bytes</ref><sp/>=<sp/>65536;<sp/></highlight></codeline>
+<codeline lineno="22" refid="structgigaedge_1_1PolicyLoadOptions_1ad074fbc0aa275f9ebe3a03606a493e9b" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structgigaedge_1_1PolicyLoadOptions_1ad074fbc0aa275f9ebe3a03606a493e9b" kindref="member">require_root_owner</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;<sp/></highlight></codeline>
+<codeline lineno="23"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="classgigaedge_1_1ToolPolicy" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classgigaedge_1_1ToolPolicy" kindref="compound">ToolPolicy</ref><sp/>{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="53" refid="classgigaedge_1_1ToolPolicy_1af4d214871a20fa38b988e5bd9d72a991" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classgigaedge_1_1ToolPolicy_1af4d214871a20fa38b988e5bd9d72a991" kindref="member">ToolPolicy</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71" refid="classgigaedge_1_1ToolPolicy_1a626f835b5ce477bfa7260e49d083a5c5" refkind="member"><highlight class="normal"><sp/><sp/>std::string<sp/><ref refid="classgigaedge_1_1ToolPolicy_1a626f835b5ce477bfa7260e49d083a5c5" kindref="member">load</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>path,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structgigaedge_1_1PolicyLoadOptions" kindref="compound">PolicyLoadOptions</ref>&amp;<sp/>options<sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88" refid="classgigaedge_1_1ToolPolicy_1ab697add11d7f8838eec1fd0e7c7e66d0" refkind="member"><highlight class="normal"><sp/><sp/>PolicyDecision<sp/><ref refid="classgigaedge_1_1ToolPolicy_1ab697add11d7f8838eec1fd0e7c7e66d0" kindref="member">decide</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>service,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>entity<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105" refid="classgigaedge_1_1ToolPolicy_1ae58ecc8ed872a1ff531ddb523f629b70" refkind="member"><highlight class="normal"><sp/><sp/>std::string<sp/><ref refid="classgigaedge_1_1ToolPolicy_1ae58ecc8ed872a1ff531ddb523f629b70" kindref="member">matched_rule</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>service,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>entity<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111" refid="classgigaedge_1_1ToolPolicy_1aadeec7e594e31db6f71f445f7f093e52" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1aadeec7e594e31db6f71f445f7f093e52" kindref="member">version</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1ad2346fd2ee4d6d4e684bccc01680bc6d" kindref="member">version_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="116" refid="classgigaedge_1_1ToolPolicy_1a0f25ddfaa036dbfb9bd096122f92a5ae" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1a0f25ddfaa036dbfb9bd096122f92a5ae" kindref="member">denied_domain_count</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1ad22a68f166c69abdd04fe3ce72eee5b9" kindref="member">denied_domains_</ref>.size();<sp/>}</highlight></codeline>
+<codeline lineno="121" refid="classgigaedge_1_1ToolPolicy_1a8f1007115cd95c1d1011fdde6d82e056" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1a8f1007115cd95c1d1011fdde6d82e056" kindref="member">denied_service_count</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1a71754a1db039a06d422f330661bdab59" kindref="member">denied_services_</ref>.size();<sp/>}</highlight></codeline>
+<codeline lineno="126" refid="classgigaedge_1_1ToolPolicy_1acfe2bcc49a3c71006de619a2aabea46a" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1acfe2bcc49a3c71006de619a2aabea46a" kindref="member">denied_entity_count</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1ae50b11aec6cfcbbc46a497564c605912" kindref="member">denied_entities_</ref>.size();<sp/>}</highlight></codeline>
+<codeline lineno="131" refid="classgigaedge_1_1ToolPolicy_1aa1e3c8dff6f7759b72f09fa60cff0028" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1aa1e3c8dff6f7759b72f09fa60cff0028" kindref="member">denied_pattern_count</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1a2dc304f27fe07e47f68427c25a95f67b" kindref="member">denied_patterns_</ref>.size();<sp/>}</highlight></codeline>
+<codeline lineno="136" refid="classgigaedge_1_1ToolPolicy_1a2085fbd89305530f6d6a23132586c9c6" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1a2085fbd89305530f6d6a23132586c9c6" kindref="member">empty</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1ad2346fd2ee4d6d4e684bccc01680bc6d" kindref="member">version_</ref><sp/>==<sp/>0;<sp/>}</highlight></codeline>
+<codeline lineno="141" refid="classgigaedge_1_1ToolPolicy_1a29db8d80be13e61d7006aaa5ec28da9e" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/><ref refid="classgigaedge_1_1ToolPolicy_1a29db8d80be13e61d7006aaa5ec28da9e" kindref="member">sha256</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1a585753312323abb122b77d0454084b5b" kindref="member">sha256_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="144" refid="classgigaedge_1_1ToolPolicy_1ad2346fd2ee4d6d4e684bccc01680bc6d" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classgigaedge_1_1ToolPolicy_1ad2346fd2ee4d6d4e684bccc01680bc6d" kindref="member">version_</ref><sp/>=<sp/>0;<sp/></highlight></codeline>
+<codeline lineno="145" refid="classgigaedge_1_1ToolPolicy_1a585753312323abb122b77d0454084b5b" refkind="member"><highlight class="normal"><sp/><sp/>std::string<sp/><ref refid="classgigaedge_1_1ToolPolicy_1a585753312323abb122b77d0454084b5b" kindref="member">sha256_</ref>;<sp/></highlight></codeline>
+<codeline lineno="146" refid="classgigaedge_1_1ToolPolicy_1ad22a68f166c69abdd04fe3ce72eee5b9" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="classgigaedge_1_1ToolPolicy_1ad22a68f166c69abdd04fe3ce72eee5b9" kindref="member">denied_domains_</ref>;<sp/></highlight></codeline>
+<codeline lineno="147" refid="classgigaedge_1_1ToolPolicy_1a71754a1db039a06d422f330661bdab59" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="classgigaedge_1_1ToolPolicy_1a71754a1db039a06d422f330661bdab59" kindref="member">denied_services_</ref>;<sp/></highlight></codeline>
+<codeline lineno="148" refid="classgigaedge_1_1ToolPolicy_1ae50b11aec6cfcbbc46a497564c605912" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="classgigaedge_1_1ToolPolicy_1ae50b11aec6cfcbbc46a497564c605912" kindref="member">denied_entities_</ref>;<sp/></highlight></codeline>
+<codeline lineno="149" refid="classgigaedge_1_1ToolPolicy_1a2dc304f27fe07e47f68427c25a95f67b" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="classgigaedge_1_1ToolPolicy_1a2dc304f27fe07e47f68427c25a95f67b" kindref="member">denied_patterns_</ref>;<sp/></highlight></codeline>
+<codeline lineno="150"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>glob_match(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>pattern,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>text);</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"></highlight></codeline>
+<codeline lineno="182"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>is_valid_glob(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>pattern);</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"></highlight></codeline>
+<codeline lineno="184"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>gigaedge</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="app/include/gigaedge/tool_policy.hpp"/>
+  </compounddef>
+</doxygen>

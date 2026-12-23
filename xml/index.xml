@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.9.8" xml:lang="en-US">
+  <compound refid="structgigaedge_1_1PolicyLoadOptions" kind="struct"><name>gigaedge::PolicyLoadOptions</name>
+    <member refid="structgigaedge_1_1PolicyLoadOptions_1a110d569545ec6b6fb177ee18e27f0ccb" kind="variable"><name>max_file_bytes</name></member>
+    <member refid="structgigaedge_1_1PolicyLoadOptions_1ad074fbc0aa275f9ebe3a03606a493e9b" kind="variable"><name>require_root_owner</name></member>
+  </compound>
+  <compound refid="classgigaedge_1_1ToolPolicy" kind="class"><name>gigaedge::ToolPolicy</name>
+    <member refid="classgigaedge_1_1ToolPolicy_1ad2346fd2ee4d6d4e684bccc01680bc6d" kind="variable"><name>version_</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1a585753312323abb122b77d0454084b5b" kind="variable"><name>sha256_</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1ad22a68f166c69abdd04fe3ce72eee5b9" kind="variable"><name>denied_domains_</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1a71754a1db039a06d422f330661bdab59" kind="variable"><name>denied_services_</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1ae50b11aec6cfcbbc46a497564c605912" kind="variable"><name>denied_entities_</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1a2dc304f27fe07e47f68427c25a95f67b" kind="variable"><name>denied_patterns_</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1af4d214871a20fa38b988e5bd9d72a991" kind="function"><name>ToolPolicy</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1a626f835b5ce477bfa7260e49d083a5c5" kind="function"><name>load</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1ab697add11d7f8838eec1fd0e7c7e66d0" kind="function"><name>decide</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1ae58ecc8ed872a1ff531ddb523f629b70" kind="function"><name>matched_rule</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1aadeec7e594e31db6f71f445f7f093e52" kind="function"><name>version</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1a0f25ddfaa036dbfb9bd096122f92a5ae" kind="function"><name>denied_domain_count</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1a8f1007115cd95c1d1011fdde6d82e056" kind="function"><name>denied_service_count</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1acfe2bcc49a3c71006de619a2aabea46a" kind="function"><name>denied_entity_count</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1aa1e3c8dff6f7759b72f09fa60cff0028" kind="function"><name>denied_pattern_count</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1a2085fbd89305530f6d6a23132586c9c6" kind="function"><name>empty</name></member>
+    <member refid="classgigaedge_1_1ToolPolicy_1a29db8d80be13e61d7006aaa5ec28da9e" kind="function"><name>sha256</name></member>
+  </compound>
+  <compound refid="namespacegigaedge" kind="namespace"><name>gigaedge</name>
+    <member refid="t_8hpp_1a5c1f28b67cb33e60a9a81a75f1bcb810" kind="enum"><name>PolicyDecision</name></member>
+    <member refid="t_8hpp_1a5c1f28b67cb33e60a9a81a75f1bcb810a45f0fb72a0defdfdb01de4b5a5a6876b" kind="enumvalue"><name>Allow</name></member>
+    <member refid="t_8hpp_1a5c1f28b67cb33e60a9a81a75f1bcb810a1f9112e469221a1693bf2299293f5692" kind="enumvalue"><name>DeniedByPolicy</name></member>
+    <member refid="t_8hpp_1a2c53b4612f21312014ff3e7e708dfddd" kind="function"><name>glob_match</name></member>
+    <member refid="t_8hpp_1a6d3d924b42b2c20076c2d0a20dfe7ed7" kind="function"><name>is_valid_glob</name></member>
+  </compound>
+  <compound refid="t_8hpp" kind="file"><name>t.hpp</name>
+  </compound>
+  <compound refid="dir_a2beec2303b7d7fcfe59831fc6039b02" kind="dir"><name>/tmp/opencode/dox_iso</name>
+  </compound>
+  <compound refid="dir_682790eca6b4b585e40b3cfec8303faf" kind="dir"><name>/tmp/opencode</name>
+  </compound>
+  <compound refid="dir_8af83c0dc83a45a35ca6968cdc29a7af" kind="dir"><name>/tmp</name>
+  </compound>
+</doxygenindex>

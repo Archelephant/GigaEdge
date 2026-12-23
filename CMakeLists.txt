@@ -20,9 +20,11 @@ target_include_directories(gigaedge_core INTERFACE
   ${CMAKE_CURRENT_SOURCE_DIR}/app/include
 )
 
-# Placeholder host library target (real sources added in later tasks).
+# Host support library (no external runtime dependencies).
 add_library(gigaedge_host STATIC
   app/src/placeholder.cpp
+  app/src/sha256.cpp
+  app/src/tool_policy.cpp
 )
 target_include_directories(gigaedge_host PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/app/include

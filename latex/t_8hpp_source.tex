@@ -1,0 +1,56 @@
+\doxysection{t.\+hpp}
+\hypertarget{t_8hpp_source}{}\label{t_8hpp_source}\index{/tmp/opencode/dox\_iso/t.hpp@{/tmp/opencode/dox\_iso/t.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{namespace\ }gigaedge\ \{}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{enum\ class}\ PolicyDecision\ \{}
+\DoxyCodeLine{00013\ \ \ Allow,\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00014\ \ \ DeniedByPolicy,\ }
+\DoxyCodeLine{00015\ \};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structgigaedge_1_1PolicyLoadOptions}{PolicyLoadOptions}}\ \{}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structgigaedge_1_1PolicyLoadOptions_a110d569545ec6b6fb177ee18e27f0ccb}{max\_file\_bytes}}\ =\ 65536;\ }
+\DoxyCodeLine{00022\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structgigaedge_1_1PolicyLoadOptions_ad074fbc0aa275f9ebe3a03606a493e9b}{require\_root\_owner}}\ =\ \textcolor{keyword}{true};\ }
+\DoxyCodeLine{00023\ \};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00042\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classgigaedge_1_1ToolPolicy}{ToolPolicy}}\ \{}
+\DoxyCodeLine{00043\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00053\ \ \ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_af4d214871a20fa38b988e5bd9d72a991}{ToolPolicy}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00071\ \ \ std::string\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a626f835b5ce477bfa7260e49d083a5c5}{load}}(\textcolor{keyword}{const}\ std::string\&\ path,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structgigaedge_1_1PolicyLoadOptions}{PolicyLoadOptions}}\&\ options\ =\ \{\});}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00088\ \ \ PolicyDecision\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_ab697add11d7f8838eec1fd0e7c7e66d0}{decide}}(\textcolor{keyword}{const}\ std::string\&\ service,\ \textcolor{keyword}{const}\ std::string\&\ entity\ =\ \textcolor{stringliteral}{"{}"{}})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00105\ \ \ std::string\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_ae58ecc8ed872a1ff531ddb523f629b70}{matched\_rule}}(\textcolor{keyword}{const}\ std::string\&\ service,\ \textcolor{keyword}{const}\ std::string\&\ entity\ =\ \textcolor{stringliteral}{"{}"{}})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00111\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_aadeec7e594e31db6f71f445f7f093e52}{version}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_ad2346fd2ee4d6d4e684bccc01680bc6d}{version\_}};\ \}}
+\DoxyCodeLine{00116\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a0f25ddfaa036dbfb9bd096122f92a5ae}{denied\_domain\_count}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_ad22a68f166c69abdd04fe3ce72eee5b9}{denied\_domains\_}}.size();\ \}}
+\DoxyCodeLine{00121\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a8f1007115cd95c1d1011fdde6d82e056}{denied\_service\_count}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a71754a1db039a06d422f330661bdab59}{denied\_services\_}}.size();\ \}}
+\DoxyCodeLine{00126\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_acfe2bcc49a3c71006de619a2aabea46a}{denied\_entity\_count}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_ae50b11aec6cfcbbc46a497564c605912}{denied\_entities\_}}.size();\ \}}
+\DoxyCodeLine{00131\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_aa1e3c8dff6f7759b72f09fa60cff0028}{denied\_pattern\_count}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a2dc304f27fe07e47f68427c25a95f67b}{denied\_patterns\_}}.size();\ \}}
+\DoxyCodeLine{00136\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a2085fbd89305530f6d6a23132586c9c6}{empty}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_ad2346fd2ee4d6d4e684bccc01680bc6d}{version\_}}\ ==\ 0;\ \}}
+\DoxyCodeLine{00141\ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a29db8d80be13e61d7006aaa5ec28da9e}{sha256}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a585753312323abb122b77d0454084b5b}{sha256\_}};\ \}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00144\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_ad2346fd2ee4d6d4e684bccc01680bc6d}{version\_}}\ =\ 0;\ }
+\DoxyCodeLine{00145\ \ \ std::string\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a585753312323abb122b77d0454084b5b}{sha256\_}};\ }
+\DoxyCodeLine{00146\ \ \ std::vector<std::string>\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_ad22a68f166c69abdd04fe3ce72eee5b9}{denied\_domains\_}};\ }
+\DoxyCodeLine{00147\ \ \ std::vector<std::string>\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a71754a1db039a06d422f330661bdab59}{denied\_services\_}};\ }
+\DoxyCodeLine{00148\ \ \ std::vector<std::string>\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_ae50b11aec6cfcbbc46a497564c605912}{denied\_entities\_}};\ }
+\DoxyCodeLine{00149\ \ \ std::vector<std::string>\ \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a2dc304f27fe07e47f68427c25a95f67b}{denied\_patterns\_}};\ }
+\DoxyCodeLine{00150\ \};}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00166\ \textcolor{keywordtype}{bool}\ glob\_match(\textcolor{keyword}{const}\ std::string\&\ pattern,\ \textcolor{keyword}{const}\ std::string\&\ text);}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00182\ \textcolor{keywordtype}{bool}\ is\_valid\_glob(\textcolor{keyword}{const}\ std::string\&\ pattern);}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \}\ \textcolor{comment}{//\ namespace\ gigaedge}}
+
+\end{DoxyCode}

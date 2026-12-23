@@ -1,0 +1,406 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classgigaedge_1_1ToolPolicy" kind="class" language="C++" prot="public">
+    <compoundname>gigaedge::ToolPolicy</compoundname>
+    <includes refid="t_8hpp" local="no">t.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classgigaedge_1_1ToolPolicy_1ad2346fd2ee4d6d4e684bccc01680bc6d" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int gigaedge::ToolPolicy::version_</definition>
+        <argsstring></argsstring>
+        <name>version_</name>
+        <qualifiedname>gigaedge::ToolPolicy::version_</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Loaded schema version (0 when empty). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="144" column="7" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="144" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classgigaedge_1_1ToolPolicy_1a585753312323abb122b77d0454084b5b" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string gigaedge::ToolPolicy::sha256_</definition>
+        <argsstring></argsstring>
+        <name>sha256_</name>
+        <qualifiedname>gigaedge::ToolPolicy::sha256_</qualifiedname>
+        <briefdescription>
+<para>SHA-256 hex digest of the loaded policy file. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="145" column="15" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="145" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classgigaedge_1_1ToolPolicy_1ad22a68f166c69abdd04fe3ce72eee5b9" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; gigaedge::ToolPolicy::denied_domains_</definition>
+        <argsstring></argsstring>
+        <name>denied_domains_</name>
+        <qualifiedname>gigaedge::ToolPolicy::denied_domains_</qualifiedname>
+        <briefdescription>
+<para>Denied Home Assistant domains. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="146" column="15" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classgigaedge_1_1ToolPolicy_1a71754a1db039a06d422f330661bdab59" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; gigaedge::ToolPolicy::denied_services_</definition>
+        <argsstring></argsstring>
+        <name>denied_services_</name>
+        <qualifiedname>gigaedge::ToolPolicy::denied_services_</qualifiedname>
+        <briefdescription>
+<para>Denied domain.service names. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="147" column="15" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classgigaedge_1_1ToolPolicy_1ae50b11aec6cfcbbc46a497564c605912" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; gigaedge::ToolPolicy::denied_entities_</definition>
+        <argsstring></argsstring>
+        <name>denied_entities_</name>
+        <qualifiedname>gigaedge::ToolPolicy::denied_entities_</qualifiedname>
+        <briefdescription>
+<para>Denied entity identifiers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="148" column="15" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classgigaedge_1_1ToolPolicy_1a2dc304f27fe07e47f68427c25a95f67b" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; gigaedge::ToolPolicy::denied_patterns_</definition>
+        <argsstring></argsstring>
+        <name>denied_patterns_</name>
+        <qualifiedname>gigaedge::ToolPolicy::denied_patterns_</qualifiedname>
+        <briefdescription>
+<para>Denied glob patterns. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="149" column="15" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="149" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classgigaedge_1_1ToolPolicy_1af4d214871a20fa38b988e5bd9d72a991" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>gigaedge::ToolPolicy::ToolPolicy</definition>
+        <argsstring>()=default</argsstring>
+        <name>ToolPolicy</name>
+        <qualifiedname>gigaedge::ToolPolicy::ToolPolicy</qualifiedname>
+        <briefdescription>
+<para>Constructs an empty policy with version 0 and no rules. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Ownership/lifetime: stack or member object; no resources beyond vectors. Thread-safety: not thread-safe for concurrent mutation. Preconditions: none. Postconditions: <ref refid="classgigaedge_1_1ToolPolicy_1a2085fbd89305530f6d6a23132586c9c6" kindref="member">empty()</ref> is true, <ref refid="classgigaedge_1_1ToolPolicy_1a29db8d80be13e61d7006aaa5ec28da9e" kindref="member">sha256()</ref> is empty. Error behavior: cannot fail. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="53" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="classgigaedge_1_1ToolPolicy_1a626f835b5ce477bfa7260e49d083a5c5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string gigaedge::ToolPolicy::load</definition>
+        <argsstring>(const std::string &amp;path, const PolicyLoadOptions &amp;options={})</argsstring>
+        <name>load</name>
+        <qualifiedname>gigaedge::ToolPolicy::load</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>path</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structgigaedge_1_1PolicyLoadOptions" kindref="compound">PolicyLoadOptions</ref> &amp;</type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Loads and validates a policy file into this snapshot. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Ownership/lifetime: replaces this instance&apos;s owned rule sets on success only. Thread-safety: callers must serialize <ref refid="classgigaedge_1_1ToolPolicy_1a626f835b5ce477bfa7260e49d083a5c5" kindref="member">load()</ref> with other operations on this object. Preconditions: <computeroutput>path</computeroutput> names an existing regular file. Postconditions: on success, holds the validated rules and file SHA-256; on failure, the previous state is unchanged. Error behavior: returns an error string on invalid permission, ownership, size, UTF-8, schema, duplicate key, invalid glob or path traversal. Side effects: reads the file (no writes).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Filesystem path to the policy YAML file. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Validation limits and ownership requirement. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Empty string on success, otherwise a human-readable reason. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="71" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classgigaedge_1_1ToolPolicy_1ab697add11d7f8838eec1fd0e7c7e66d0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>PolicyDecision</type>
+        <definition>PolicyDecision gigaedge::ToolPolicy::decide</definition>
+        <argsstring>(const std::string &amp;service, const std::string &amp;entity=&quot;&quot;) const</argsstring>
+        <name>decide</name>
+        <qualifiedname>gigaedge::ToolPolicy::decide</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>service</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>entity</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+<para>Evaluates one tool call against the active deny rules. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Ownership/lifetime: returns a value; does not retain arguments. Thread-safety: thread-safe for concurrent calls on an unchanged policy. Preconditions: <computeroutput>service</computeroutput> has the form &quot;domain.service&quot;; <computeroutput>entity</computeroutput> may be empty. Postconditions: none (pure query). Error behavior: malformed service names are denied (fail-closed) with the reason <computeroutput>malformed_service</computeroutput>. Side effects: none.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>service</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Fully qualified Home Assistant service name. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional entity_id targeted by the call. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>PolicyDecision::Allow or PolicyDecision::DeniedByPolicy. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="88" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classgigaedge_1_1ToolPolicy_1ae58ecc8ed872a1ff531ddb523f629b70" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string gigaedge::ToolPolicy::matched_rule</definition>
+        <argsstring>(const std::string &amp;service, const std::string &amp;entity=&quot;&quot;) const</argsstring>
+        <name>matched_rule</name>
+        <qualifiedname>gigaedge::ToolPolicy::matched_rule</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>service</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>entity</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+<para>Returns the deny-rule category that matched a call, or an empty string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Ownership/lifetime: returns a view into this policy&apos;s owned strings. Thread-safety: thread-safe for concurrent calls on an unchanged policy. Preconditions: same as <ref refid="classgigaedge_1_1ToolPolicy_1ab697add11d7f8838eec1fd0e7c7e66d0" kindref="member">decide()</ref>. Postconditions: none. Error behavior: returns &quot;malformed_service&quot; for a service without a dot. Side effects: none.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>service</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Fully qualified Home Assistant service name. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional entity_id. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Rule category name (<computeroutput>denied_domains</computeroutput>, <computeroutput>denied_services</computeroutput>, <computeroutput>denied_entities</computeroutput>, <computeroutput>denied_patterns</computeroutput>, <computeroutput>malformed_service</computeroutput>) or &quot;&quot; if allowed. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="105" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classgigaedge_1_1ToolPolicy_1aadeec7e594e31db6f71f445f7f093e52" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int gigaedge::ToolPolicy::version</definition>
+        <argsstring>() const</argsstring>
+        <name>version</name>
+        <qualifiedname>gigaedge::ToolPolicy::version</qualifiedname>
+        <briefdescription>
+<para>Returns the schema version (0 before a successful load). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Schema version integer, either 0 or 1. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="111" column="7" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="111" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="classgigaedge_1_1ToolPolicy_1a0f25ddfaa036dbfb9bd096122f92a5ae" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t gigaedge::ToolPolicy::denied_domain_count</definition>
+        <argsstring>() const</argsstring>
+        <name>denied_domain_count</name>
+        <qualifiedname>gigaedge::ToolPolicy::denied_domain_count</qualifiedname>
+        <briefdescription>
+<para>Returns the number of denied_domains rules. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Count of domain deny rules. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="116" column="10" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="116" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="classgigaedge_1_1ToolPolicy_1a8f1007115cd95c1d1011fdde6d82e056" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t gigaedge::ToolPolicy::denied_service_count</definition>
+        <argsstring>() const</argsstring>
+        <name>denied_service_count</name>
+        <qualifiedname>gigaedge::ToolPolicy::denied_service_count</qualifiedname>
+        <briefdescription>
+<para>Returns the number of denied_services rules. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Count of service deny rules. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="121" column="10" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="121" bodyend="121"/>
+      </memberdef>
+      <memberdef kind="function" id="classgigaedge_1_1ToolPolicy_1acfe2bcc49a3c71006de619a2aabea46a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t gigaedge::ToolPolicy::denied_entity_count</definition>
+        <argsstring>() const</argsstring>
+        <name>denied_entity_count</name>
+        <qualifiedname>gigaedge::ToolPolicy::denied_entity_count</qualifiedname>
+        <briefdescription>
+<para>Returns the number of denied_entities rules. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Count of entity deny rules. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="126" column="10" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="126" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="classgigaedge_1_1ToolPolicy_1aa1e3c8dff6f7759b72f09fa60cff0028" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t gigaedge::ToolPolicy::denied_pattern_count</definition>
+        <argsstring>() const</argsstring>
+        <name>denied_pattern_count</name>
+        <qualifiedname>gigaedge::ToolPolicy::denied_pattern_count</qualifiedname>
+        <briefdescription>
+<para>Returns the number of denied_patterns rules. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Count of glob deny patterns. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="131" column="10" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="131" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="function" id="classgigaedge_1_1ToolPolicy_1a2085fbd89305530f6d6a23132586c9c6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool gigaedge::ToolPolicy::empty</definition>
+        <argsstring>() const</argsstring>
+        <name>empty</name>
+        <qualifiedname>gigaedge::ToolPolicy::empty</qualifiedname>
+        <briefdescription>
+<para>Returns true when no policy has been loaded successfully. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if <ref refid="classgigaedge_1_1ToolPolicy_1aadeec7e594e31db6f71f445f7f093e52" kindref="member">version()</ref> is 0; false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="136" column="8" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="136" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="classgigaedge_1_1ToolPolicy_1a29db8d80be13e61d7006aaa5ec28da9e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; gigaedge::ToolPolicy::sha256</definition>
+        <argsstring>() const</argsstring>
+        <name>sha256</name>
+        <qualifiedname>gigaedge::ToolPolicy::sha256</qualifiedname>
+        <briefdescription>
+<para>Returns the lowercase hex SHA-256 of the loaded policy file. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Reference to the 64-character digest, empty before a successful load. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/tmp/opencode/dox_iso/t.hpp" line="141" column="21" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="141" bodyend="141"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Snapshot of an operator-controlled, subtractive Home Assistant denylist. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The allowlist is the live Home Assistant MCP catalog; this policy can only subtract calls from it. A policy is loaded atomically: an invalid file returns an error and leaves the previously loaded snapshot untouched.</para>
+<para>Ownership/lifetime: value type owning all rule strings; no external pointers. Thread-safety: immutable after load; safe for concurrent reads, not for concurrent <ref refid="classgigaedge_1_1ToolPolicy_1a626f835b5ce477bfa7260e49d083a5c5" kindref="member">load()</ref> calls on the same instance (external synchronization needed). Inputs: root-owned YAML file (0640) with version, denied_domains, denied_services, denied_entities and denied_patterns keys. Outputs: parsed rule sets, SHA-256 digest, rule counts, and per-call decisions. Error behavior: <ref refid="classgigaedge_1_1ToolPolicy_1a626f835b5ce477bfa7260e49d083a5c5" kindref="member">load()</ref> returns a non-empty error message on any schema, permission, encoding, size or glob violation. Side effects: reads the policy file only; never writes to it. </para>
+    </detaileddescription>
+    <location file="/tmp/opencode/dox_iso/t.hpp" line="42" column="1" bodyfile="/tmp/opencode/dox_iso/t.hpp" bodystart="42" bodyend="150"/>
+    <listofallmembers>
+      <member refid="classgigaedge_1_1ToolPolicy_1ab697add11d7f8838eec1fd0e7c7e66d0" prot="public" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>decide</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1a0f25ddfaa036dbfb9bd096122f92a5ae" prot="public" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>denied_domain_count</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1ad22a68f166c69abdd04fe3ce72eee5b9" prot="private" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>denied_domains_</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1ae50b11aec6cfcbbc46a497564c605912" prot="private" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>denied_entities_</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1acfe2bcc49a3c71006de619a2aabea46a" prot="public" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>denied_entity_count</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1aa1e3c8dff6f7759b72f09fa60cff0028" prot="public" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>denied_pattern_count</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1a2dc304f27fe07e47f68427c25a95f67b" prot="private" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>denied_patterns_</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1a8f1007115cd95c1d1011fdde6d82e056" prot="public" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>denied_service_count</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1a71754a1db039a06d422f330661bdab59" prot="private" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>denied_services_</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1a2085fbd89305530f6d6a23132586c9c6" prot="public" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>empty</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1a626f835b5ce477bfa7260e49d083a5c5" prot="public" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>load</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1ae58ecc8ed872a1ff531ddb523f629b70" prot="public" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>matched_rule</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1a29db8d80be13e61d7006aaa5ec28da9e" prot="public" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>sha256</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1a585753312323abb122b77d0454084b5b" prot="private" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>sha256_</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1af4d214871a20fa38b988e5bd9d72a991" prot="public" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>ToolPolicy</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1aadeec7e594e31db6f71f445f7f093e52" prot="public" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>version</name></member>
+      <member refid="classgigaedge_1_1ToolPolicy_1ad2346fd2ee4d6d4e684bccc01680bc6d" prot="private" virt="non-virtual"><scope>gigaedge::ToolPolicy</scope><name>version_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

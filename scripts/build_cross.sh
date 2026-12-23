@@ -46,13 +46,26 @@ if [[ -d "$LOCAL_ROOT/usr/lib/x86_64-linux-gnu" ]]; then
   export LD_LIBRARY_PATH="$LOCAL_ROOT/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 fi
 # Debian trixie multiarch libs need --sysroot and an explicit -L for the Ubuntu
-# cross linker scripts (OpenSSL's own Makefile does not pass --sysroot via CMake).
+# cross linker scripts. Injecting these via compiler wrappers (rather than global
+# CFLAGS/CXXFLAGS/LDFLAGS) keeps x86_64 host tools such as protoc/flatc unaffected
+# while covering CMake deps and autotools deps (OpenSSL) alike.
 # -include cstdint works around GCC 15 stricter header includes in pinned yaml-cpp.
 if [[ -n "${GIGA_EDGE_SYSROOT:-}" && -d "$GIGA_EDGE_SYSROOT/usr/lib/aarch64-linux-gnu" ]]; then
-  SYS_FLAGS="--sysroot=$GIGA_EDGE_SYSROOT -L$GIGA_EDGE_SYSROOT/usr/lib/aarch64-linux-gnu"
-  export CFLAGS="$SYS_FLAGS ${CFLAGS:-}"
-  export CXXFLAGS="$SYS_FLAGS -include cstdint ${CXXFLAGS:-}"
-  export LDFLAGS="-Wl,--sysroot=$GIGA_EDGE_SYSROOT -L$GIGA_EDGE_SYSROOT/usr/lib/aarch64-linux-gnu ${LDFLAGS:-}"
+  WRAPPER_DIR="$HOME/.local-cross/wrappers"
+  mkdir -p "$WRAPPER_DIR"
+  for tool in gcc g++; do
+    real_tool="$LOCAL_ROOT/usr/bin/aarch64-linux-gnu-$tool"
+    if [[ ! -x "$real_tool" ]]; then
+      real_tool="$(command -v "aarch64-linux-gnu-$tool")"
+    fi
+    {
+      echo '#!/usr/bin/env bash'
+      echo "exec '$real_tool' --sysroot='$GIGA_EDGE_SYSROOT' -L'$GIGA_EDGE_SYSROOT/usr/lib/aarch64-linux-gnu' \"\$@\""
+    } > "$WRAPPER_DIR/aarch64-linux-gnu-$tool"
+    chmod +x "$WRAPPER_DIR/aarch64-linux-gnu-$tool"
+  done
+  export PATH="$WRAPPER_DIR:$PATH"
+  export CXXFLAGS="-include cstdint ${CXXFLAGS:-}"
 fi
 
 args=(

@@ -1,0 +1,242 @@
+\doxysection{gigaedge\+::Tool\+Policy Class Reference}
+\hypertarget{classgigaedge_1_1ToolPolicy}{}\label{classgigaedge_1_1ToolPolicy}\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+
+
+Snapshot of an operator-\/controlled, subtractive Home Assistant denylist.  
+
+
+
+
+{\ttfamily \#include $<$t.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classgigaedge_1_1ToolPolicy_af4d214871a20fa38b988e5bd9d72a991}{Tool\+Policy}} ()=default
+\begin{DoxyCompactList}\small\item\em Constructs an empty policy with version 0 and no rules. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a626f835b5ce477bfa7260e49d083a5c5}{load}} (const std\+::string \&path, const \mbox{\hyperlink{structgigaedge_1_1PolicyLoadOptions}{Policy\+Load\+Options}} \&options=\{\})
+\begin{DoxyCompactList}\small\item\em Loads and validates a policy file into this snapshot. \end{DoxyCompactList}\item 
+Policy\+Decision \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_ab697add11d7f8838eec1fd0e7c7e66d0}{decide}} (const std\+::string \&service, const std\+::string \&entity="{}"{}) const
+\begin{DoxyCompactList}\small\item\em Evaluates one tool call against the active deny rules. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_ae58ecc8ed872a1ff531ddb523f629b70}{matched\+\_\+rule}} (const std\+::string \&service, const std\+::string \&entity="{}"{}) const
+\begin{DoxyCompactList}\small\item\em Returns the deny-\/rule category that matched a call, or an empty string. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_aadeec7e594e31db6f71f445f7f093e52}{version}} () const
+\begin{DoxyCompactList}\small\item\em Returns the schema version (0 before a successful load). \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a0f25ddfaa036dbfb9bd096122f92a5ae}{denied\+\_\+domain\+\_\+count}} () const
+\begin{DoxyCompactList}\small\item\em Returns the number of denied\+\_\+domains rules. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a8f1007115cd95c1d1011fdde6d82e056}{denied\+\_\+service\+\_\+count}} () const
+\begin{DoxyCompactList}\small\item\em Returns the number of denied\+\_\+services rules. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_acfe2bcc49a3c71006de619a2aabea46a}{denied\+\_\+entity\+\_\+count}} () const
+\begin{DoxyCompactList}\small\item\em Returns the number of denied\+\_\+entities rules. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_aa1e3c8dff6f7759b72f09fa60cff0028}{denied\+\_\+pattern\+\_\+count}} () const
+\begin{DoxyCompactList}\small\item\em Returns the number of denied\+\_\+patterns rules. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a2085fbd89305530f6d6a23132586c9c6}{empty}} () const
+\begin{DoxyCompactList}\small\item\em Returns true when no policy has been loaded successfully. \end{DoxyCompactList}\item 
+const std\+::string \& \mbox{\hyperlink{classgigaedge_1_1ToolPolicy_a29db8d80be13e61d7006aaa5ec28da9e}{sha256}} () const
+\begin{DoxyCompactList}\small\item\em Returns the lowercase hex SHA-\/256 of the loaded policy file. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classgigaedge_1_1ToolPolicy_ad2346fd2ee4d6d4e684bccc01680bc6d}\label{classgigaedge_1_1ToolPolicy_ad2346fd2ee4d6d4e684bccc01680bc6d} 
+int {\bfseries version\+\_\+} = 0
+\begin{DoxyCompactList}\small\item\em Loaded schema version (0 when empty). \end{DoxyCompactList}\item 
+\Hypertarget{classgigaedge_1_1ToolPolicy_a585753312323abb122b77d0454084b5b}\label{classgigaedge_1_1ToolPolicy_a585753312323abb122b77d0454084b5b} 
+std\+::string {\bfseries sha256\+\_\+}
+\begin{DoxyCompactList}\small\item\em SHA-\/256 hex digest of the loaded policy file. \end{DoxyCompactList}\item 
+\Hypertarget{classgigaedge_1_1ToolPolicy_ad22a68f166c69abdd04fe3ce72eee5b9}\label{classgigaedge_1_1ToolPolicy_ad22a68f166c69abdd04fe3ce72eee5b9} 
+std\+::vector$<$ std\+::string $>$ {\bfseries denied\+\_\+domains\+\_\+}
+\begin{DoxyCompactList}\small\item\em Denied Home Assistant domains. \end{DoxyCompactList}\item 
+\Hypertarget{classgigaedge_1_1ToolPolicy_a71754a1db039a06d422f330661bdab59}\label{classgigaedge_1_1ToolPolicy_a71754a1db039a06d422f330661bdab59} 
+std\+::vector$<$ std\+::string $>$ {\bfseries denied\+\_\+services\+\_\+}
+\begin{DoxyCompactList}\small\item\em Denied domain.\+service names. \end{DoxyCompactList}\item 
+\Hypertarget{classgigaedge_1_1ToolPolicy_ae50b11aec6cfcbbc46a497564c605912}\label{classgigaedge_1_1ToolPolicy_ae50b11aec6cfcbbc46a497564c605912} 
+std\+::vector$<$ std\+::string $>$ {\bfseries denied\+\_\+entities\+\_\+}
+\begin{DoxyCompactList}\small\item\em Denied entity identifiers. \end{DoxyCompactList}\item 
+\Hypertarget{classgigaedge_1_1ToolPolicy_a2dc304f27fe07e47f68427c25a95f67b}\label{classgigaedge_1_1ToolPolicy_a2dc304f27fe07e47f68427c25a95f67b} 
+std\+::vector$<$ std\+::string $>$ {\bfseries denied\+\_\+patterns\+\_\+}
+\begin{DoxyCompactList}\small\item\em Denied glob patterns. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Snapshot of an operator-\/controlled, subtractive Home Assistant denylist. 
+
+The allowlist is the live Home Assistant MCP catalog; this policy can only subtract calls from it. A policy is loaded atomically\+: an invalid file returns an error and leaves the previously loaded snapshot untouched.
+
+Ownership/lifetime\+: value type owning all rule strings; no external pointers. Thread-\/safety\+: immutable after load; safe for concurrent reads, not for concurrent \doxylink{classgigaedge_1_1ToolPolicy_a626f835b5ce477bfa7260e49d083a5c5}{load()} calls on the same instance (external synchronization needed). Inputs\+: root-\/owned YAML file (0640) with version, denied\+\_\+domains, denied\+\_\+services, denied\+\_\+entities and denied\+\_\+patterns keys. Outputs\+: parsed rule sets, SHA-\/256 digest, rule counts, and per-\/call decisions. Error behavior\+: \doxylink{classgigaedge_1_1ToolPolicy_a626f835b5ce477bfa7260e49d083a5c5}{load()} returns a non-\/empty error message on any schema, permission, encoding, size or glob violation. Side effects\+: reads the policy file only; never writes to it. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classgigaedge_1_1ToolPolicy_af4d214871a20fa38b988e5bd9d72a991}\label{classgigaedge_1_1ToolPolicy_af4d214871a20fa38b988e5bd9d72a991} 
+\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}!ToolPolicy@{ToolPolicy}}
+\index{ToolPolicy@{ToolPolicy}!gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+\doxysubsubsection{\texorpdfstring{ToolPolicy()}{ToolPolicy()}}
+{\footnotesize\ttfamily gigaedge\+::\+Tool\+Policy\+::\+Tool\+Policy (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Constructs an empty policy with version 0 and no rules. 
+
+Ownership/lifetime\+: stack or member object; no resources beyond vectors. Thread-\/safety\+: not thread-\/safe for concurrent mutation. Preconditions\+: none. Postconditions\+: \doxylink{classgigaedge_1_1ToolPolicy_a2085fbd89305530f6d6a23132586c9c6}{empty()} is true, \doxylink{classgigaedge_1_1ToolPolicy_a29db8d80be13e61d7006aaa5ec28da9e}{sha256()} is empty. Error behavior\+: cannot fail. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classgigaedge_1_1ToolPolicy_ab697add11d7f8838eec1fd0e7c7e66d0}\label{classgigaedge_1_1ToolPolicy_ab697add11d7f8838eec1fd0e7c7e66d0} 
+\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}!decide@{decide}}
+\index{decide@{decide}!gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+\doxysubsubsection{\texorpdfstring{decide()}{decide()}}
+{\footnotesize\ttfamily Policy\+Decision gigaedge\+::\+Tool\+Policy\+::decide (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{service,  }\item[{const std\+::string \&}]{entity = {\ttfamily "{}"{}} }\end{DoxyParamCaption}) const}
+
+
+
+Evaluates one tool call against the active deny rules. 
+
+Ownership/lifetime\+: returns a value; does not retain arguments. Thread-\/safety\+: thread-\/safe for concurrent calls on an unchanged policy. Preconditions\+: {\ttfamily service} has the form "{}domain.\+service"{}; {\ttfamily entity} may be empty. Postconditions\+: none (pure query). Error behavior\+: malformed service names are denied (fail-\/closed) with the reason {\ttfamily malformed\+\_\+service}. Side effects\+: none.
+
+
+\begin{DoxyParams}{Parameters}
+{\em service} & Fully qualified Home Assistant service name. \\
+\hline
+{\em entity} & Optional entity\+\_\+id targeted by the call. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Policy\+Decision\+::\+Allow or Policy\+Decision\+::\+Denied\+By\+Policy. 
+\end{DoxyReturn}
+\Hypertarget{classgigaedge_1_1ToolPolicy_a0f25ddfaa036dbfb9bd096122f92a5ae}\label{classgigaedge_1_1ToolPolicy_a0f25ddfaa036dbfb9bd096122f92a5ae} 
+\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}!denied\_domain\_count@{denied\_domain\_count}}
+\index{denied\_domain\_count@{denied\_domain\_count}!gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+\doxysubsubsection{\texorpdfstring{denied\_domain\_count()}{denied\_domain\_count()}}
+{\footnotesize\ttfamily size\+\_\+t gigaedge\+::\+Tool\+Policy\+::denied\+\_\+domain\+\_\+count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the number of denied\+\_\+domains rules. 
+
+\begin{DoxyReturn}{Returns}
+Count of domain deny rules. 
+\end{DoxyReturn}
+\Hypertarget{classgigaedge_1_1ToolPolicy_acfe2bcc49a3c71006de619a2aabea46a}\label{classgigaedge_1_1ToolPolicy_acfe2bcc49a3c71006de619a2aabea46a} 
+\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}!denied\_entity\_count@{denied\_entity\_count}}
+\index{denied\_entity\_count@{denied\_entity\_count}!gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+\doxysubsubsection{\texorpdfstring{denied\_entity\_count()}{denied\_entity\_count()}}
+{\footnotesize\ttfamily size\+\_\+t gigaedge\+::\+Tool\+Policy\+::denied\+\_\+entity\+\_\+count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the number of denied\+\_\+entities rules. 
+
+\begin{DoxyReturn}{Returns}
+Count of entity deny rules. 
+\end{DoxyReturn}
+\Hypertarget{classgigaedge_1_1ToolPolicy_aa1e3c8dff6f7759b72f09fa60cff0028}\label{classgigaedge_1_1ToolPolicy_aa1e3c8dff6f7759b72f09fa60cff0028} 
+\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}!denied\_pattern\_count@{denied\_pattern\_count}}
+\index{denied\_pattern\_count@{denied\_pattern\_count}!gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+\doxysubsubsection{\texorpdfstring{denied\_pattern\_count()}{denied\_pattern\_count()}}
+{\footnotesize\ttfamily size\+\_\+t gigaedge\+::\+Tool\+Policy\+::denied\+\_\+pattern\+\_\+count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the number of denied\+\_\+patterns rules. 
+
+\begin{DoxyReturn}{Returns}
+Count of glob deny patterns. 
+\end{DoxyReturn}
+\Hypertarget{classgigaedge_1_1ToolPolicy_a8f1007115cd95c1d1011fdde6d82e056}\label{classgigaedge_1_1ToolPolicy_a8f1007115cd95c1d1011fdde6d82e056} 
+\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}!denied\_service\_count@{denied\_service\_count}}
+\index{denied\_service\_count@{denied\_service\_count}!gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+\doxysubsubsection{\texorpdfstring{denied\_service\_count()}{denied\_service\_count()}}
+{\footnotesize\ttfamily size\+\_\+t gigaedge\+::\+Tool\+Policy\+::denied\+\_\+service\+\_\+count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the number of denied\+\_\+services rules. 
+
+\begin{DoxyReturn}{Returns}
+Count of service deny rules. 
+\end{DoxyReturn}
+\Hypertarget{classgigaedge_1_1ToolPolicy_a2085fbd89305530f6d6a23132586c9c6}\label{classgigaedge_1_1ToolPolicy_a2085fbd89305530f6d6a23132586c9c6} 
+\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}!empty@{empty}}
+\index{empty@{empty}!gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily bool gigaedge\+::\+Tool\+Policy\+::empty (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns true when no policy has been loaded successfully. 
+
+\begin{DoxyReturn}{Returns}
+True if \doxylink{classgigaedge_1_1ToolPolicy_aadeec7e594e31db6f71f445f7f093e52}{version()} is 0; false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classgigaedge_1_1ToolPolicy_a626f835b5ce477bfa7260e49d083a5c5}\label{classgigaedge_1_1ToolPolicy_a626f835b5ce477bfa7260e49d083a5c5} 
+\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}!load@{load}}
+\index{load@{load}!gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+\doxysubsubsection{\texorpdfstring{load()}{load()}}
+{\footnotesize\ttfamily std\+::string gigaedge\+::\+Tool\+Policy\+::load (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{path,  }\item[{const \mbox{\hyperlink{structgigaedge_1_1PolicyLoadOptions}{Policy\+Load\+Options}} \&}]{options = {\ttfamily \{\}} }\end{DoxyParamCaption})}
+
+
+
+Loads and validates a policy file into this snapshot. 
+
+Ownership/lifetime\+: replaces this instance\textquotesingle{}s owned rule sets on success only. Thread-\/safety\+: callers must serialize \doxylink{classgigaedge_1_1ToolPolicy_a626f835b5ce477bfa7260e49d083a5c5}{load()} with other operations on this object. Preconditions\+: {\ttfamily path} names an existing regular file. Postconditions\+: on success, holds the validated rules and file SHA-\/256; on failure, the previous state is unchanged. Error behavior\+: returns an error string on invalid permission, ownership, size, UTF-\/8, schema, duplicate key, invalid glob or path traversal. Side effects\+: reads the file (no writes).
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Filesystem path to the policy YAML file. \\
+\hline
+{\em options} & Validation limits and ownership requirement. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Empty string on success, otherwise a human-\/readable reason. 
+\end{DoxyReturn}
+\Hypertarget{classgigaedge_1_1ToolPolicy_ae58ecc8ed872a1ff531ddb523f629b70}\label{classgigaedge_1_1ToolPolicy_ae58ecc8ed872a1ff531ddb523f629b70} 
+\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}!matched\_rule@{matched\_rule}}
+\index{matched\_rule@{matched\_rule}!gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+\doxysubsubsection{\texorpdfstring{matched\_rule()}{matched\_rule()}}
+{\footnotesize\ttfamily std\+::string gigaedge\+::\+Tool\+Policy\+::matched\+\_\+rule (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{service,  }\item[{const std\+::string \&}]{entity = {\ttfamily "{}"{}} }\end{DoxyParamCaption}) const}
+
+
+
+Returns the deny-\/rule category that matched a call, or an empty string. 
+
+Ownership/lifetime\+: returns a view into this policy\textquotesingle{}s owned strings. Thread-\/safety\+: thread-\/safe for concurrent calls on an unchanged policy. Preconditions\+: same as \doxylink{classgigaedge_1_1ToolPolicy_ab697add11d7f8838eec1fd0e7c7e66d0}{decide()}. Postconditions\+: none. Error behavior\+: returns "{}malformed\+\_\+service"{} for a service without a dot. Side effects\+: none.
+
+
+\begin{DoxyParams}{Parameters}
+{\em service} & Fully qualified Home Assistant service name. \\
+\hline
+{\em entity} & Optional entity\+\_\+id. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Rule category name ({\ttfamily denied\+\_\+domains}, {\ttfamily denied\+\_\+services}, {\ttfamily denied\+\_\+entities}, {\ttfamily denied\+\_\+patterns}, {\ttfamily malformed\+\_\+service}) or "{}"{} if allowed. 
+\end{DoxyReturn}
+\Hypertarget{classgigaedge_1_1ToolPolicy_a29db8d80be13e61d7006aaa5ec28da9e}\label{classgigaedge_1_1ToolPolicy_a29db8d80be13e61d7006aaa5ec28da9e} 
+\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}!sha256@{sha256}}
+\index{sha256@{sha256}!gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+\doxysubsubsection{\texorpdfstring{sha256()}{sha256()}}
+{\footnotesize\ttfamily const std\+::string \& gigaedge\+::\+Tool\+Policy\+::sha256 (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the lowercase hex SHA-\/256 of the loaded policy file. 
+
+\begin{DoxyReturn}{Returns}
+Reference to the 64-\/character digest, empty before a successful load. 
+\end{DoxyReturn}
+\Hypertarget{classgigaedge_1_1ToolPolicy_aadeec7e594e31db6f71f445f7f093e52}\label{classgigaedge_1_1ToolPolicy_aadeec7e594e31db6f71f445f7f093e52} 
+\index{gigaedge::ToolPolicy@{gigaedge::ToolPolicy}!version@{version}}
+\index{version@{version}!gigaedge::ToolPolicy@{gigaedge::ToolPolicy}}
+\doxysubsubsection{\texorpdfstring{version()}{version()}}
+{\footnotesize\ttfamily int gigaedge\+::\+Tool\+Policy\+::version (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the schema version (0 before a successful load). 
+
+\begin{DoxyReturn}{Returns}
+Schema version integer, either 0 or 1. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/tmp/opencode/dox\+\_\+iso/t.\+hpp\end{DoxyCompactItemize}

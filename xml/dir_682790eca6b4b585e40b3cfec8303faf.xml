@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_682790eca6b4b585e40b3cfec8303faf" kind="dir">
+    <compoundname>/tmp/opencode</compoundname>
+    <innerdir refid="dir_a2beec2303b7d7fcfe59831fc6039b02">/tmp/opencode/dox_iso</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/tmp/opencode/"/>
+  </compounddef>
+</doxygen>
