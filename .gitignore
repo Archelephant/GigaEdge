@@ -22,3 +22,9 @@ venv/
 
 # Harness-generated skills/prompts
 /.pi/
+
+# Generated Doxygen output
+/html/
+/latex/
+/xml/
+/build/docs/
