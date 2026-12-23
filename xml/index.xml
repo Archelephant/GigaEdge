@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.9.8" xml:lang="en-US">
+  <compound refid="namespacegigaedge" kind="namespace"><name>gigaedge</name>
+    <member refid="placeholder_8h_1a6fc83c5eb8ce83b1b16019fd09d23851" kind="function"><name>scaffold_sanity</name></member>
+  </compound>
+  <compound refid="placeholder_8h" kind="file"><name>placeholder.h</name>
+  </compound>
+  <compound refid="placeholder_8cpp" kind="file"><name>placeholder.cpp</name>
+  </compound>
+  <compound refid="dir_d422163b96683743ed3963d4aac17747" kind="dir"><name>app</name>
+  </compound>
+  <compound refid="dir_5faf34af421702bee37a9ef3239cc45a" kind="dir"><name>app/include/gigaedge</name>
+  </compound>
+  <compound refid="dir_78f5ecd95a37a67589a284a718a0be9c" kind="dir"><name>app/include</name>
+  </compound>
+  <compound refid="dir_a8f641299cfea9f7461c2df1141b7786" kind="dir"><name>app/src</name>
+  </compound>
+</doxygenindex>

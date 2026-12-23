@@ -10,7 +10,7 @@
 - [ ] 1.6 Write `models/manifest.yaml` with role, identifier, size, last-update date and license, and verify the manifest matches the downloaded bytes
 - [x] 1.7 Add the manifest check that rejects a model older than twelve months or with an unexpected size, and verify it fails on a doctored entry
 - [x] 1.8 Set up Catch2 and CTest with Debug, Release and coverage configurations, and verify a deliberately failing test fails the suite and a passing test succeeds
-- [ ] 1.9 Add the Doxygen documentation standard (`WARN_IF_UNDOCUMENTED`, `WARN_AS_ERROR`) and `docs/review-checklist.md`, and verify an undocumented sample class fails the check
+- [x] 1.9 Add the Doxygen documentation standard (`WARN_IF_UNDOCUMENTED`, `WARN_AS_ERROR`, `WARN_NO_PARAMDOC`) in `scripts/check_docs.sh` and `docs/review-checklist.md`, and verify an undocumented sample class fails the check (verified 2026-12-23 with Doxygen 1.9.8: gate passes on documented scaffold, fails with `Compound gigaedge::UndocumentedSample is not documented` on injected sample)
 - [x] 1.10 Add `tests/coverage-exclusions.txt` and the coverage report wiring, and verify the report prints exclusions and enforces 100% functions, 80% lines and 70% branches on a sample module
 
 ## 2. SDK build and startup validation

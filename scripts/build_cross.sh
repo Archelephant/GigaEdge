@@ -37,6 +37,18 @@ if [[ "$DRY_RUN" -eq 0 ]]; then
   "$ROOT_DIR/scripts/check_cross_build_env.sh"
 fi
 
+# The unprivileged cross toolchain lives under ~/.local-cross/root; its binutils
+# shared libraries are not in the system linker path.
+LOCAL_ROOT="$HOME/.local-cross/root"
+if [[ -d "$LOCAL_ROOT/usr/lib/x86_64-linux-gnu" ]]; then
+  export LD_LIBRARY_PATH="$LOCAL_ROOT/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+# Debian trixie multiarch libs need an explicit -L for the Ubuntu cross linker scripts.
+if [[ -n "${GIGA_EDGE_SYSROOT:-}" && -d "$GIGA_EDGE_SYSROOT/usr/lib/aarch64-linux-gnu" ]]; then
+  export CFLAGS="-L$GIGA_EDGE_SYSROOT/usr/lib/aarch64-linux-gnu ${CFLAGS:-}"
+  export CXXFLAGS="-L$GIGA_EDGE_SYSROOT/usr/lib/aarch64-linux-gnu ${CXXFLAGS:-}"
+fi
+
 args=(
   --target-os linux_aarch64
   --preset "$PRESET"
