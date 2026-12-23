@@ -206,8 +206,8 @@ def validate(manifest: dict[str, Any], models_root: Path | None = None) -> list[
             errors.append(f'{ctx}.revision must be null or non-empty string')
 
         if models_root is not None and isinstance(role, str) and isinstance(m.get('source_path'), str) and isinstance(size, int):
-            # Convention: downloaded layout is <models_root>/<role>/<source_path_basename or tree>
-            candidate = models_root / role
+            # Downloaded layout is <models_root>/<target_path or role>.
+            candidate = models_root / str(m.get('target_path') or role)
             if candidate.exists():
                 actual = path_size_bytes(candidate)
                 if abs(actual - size) > tol:

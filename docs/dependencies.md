@@ -12,7 +12,7 @@ Status: **pinned against the vendored SDK** (2026-12-16). The SDK source is pres
 
 ## Target hardware / build topology (updated 2026-12-23)
 
-- **Cross-build + pre-deploy test stand (primary):** `ssh -o ProxyJump=slonik@213.171.26.59 -p2222 archelephant@localhost` (verified 2026-12-23: Ubuntu 24.04 x86_64, 8 cores, 30 GB RAM, gcc 15.2.0, python3/git/curl/make/rsync present; cmake/aarch64 toolchain/qemu user-static not installed yet). Has enough RAM for 16 GB-class model/runtime tests.
+- **Cross-build + pre-deploy test stand (primary):** `ssh -o ProxyJump=slonik@213.171.26.59 -p2222 archelephant@localhost` (verified 2026-12-23: Ubuntu 26.04.1 x86_64, 8 cores, 30 GB RAM, unprivileged toolchain under `~/.local-cross`: cmake 4.5.1, ninja 1.13.2, gcc 15.2.0 aarch64 cross, git-lfs 3.7.1, huggingface_hub 0.36.0, Debian 13 trixie aarch64 sysroot glibc 2.41). Has enough RAM for 16 GB-class model/runtime tests.
 - **Deploy/smoke target Pi (no builds):** `ssh -o ProxyJump=slonik@213.171.26.59 -p2224 archelephant@localhost` (last verified 2026-12-14: Raspberry Pi 5, aarch64, Debian 13 trixie, kernel 6.18.65+rpt-rpi-2712, 4 cores, 16 GB RAM, gcc 14.2.0, Python 3.13.5; cmake not installed; no capture device attached; playback HDMI only). Intended mic: USB `0573:1573` Zoran/Nogatech (not currently connected).
 - **Native Pi build: abandoned.** Pi freezes during compilation and SSH becomes unavailable (`Connection refused / stdio forwarding failed` on port 2224). Do not compile on Pi.
 - **Promotion path:** cross-build + tests on stand (2222) -> publish verified artifact via GitHub -> Pi (2224) pulls/deploys artifact only.
@@ -31,7 +31,7 @@ Status: **pinned against the vendored SDK** (2026-12-16). The SDK source is pres
 | curl | `curl/curl` commit `01346829096c61b372692f6dc43ffa778c6caccd` | MCP HTTP transport (`web_transport_curl`) | curl license | built static/shared lib | Built by default when `web_transport_curl` is selected; `--no-build-curl` can use system curl instead | **Pinned** |
 | OpenSSL | 3.6.0 release archive, sha256 `b6a5f44b7eb69e3fa35dbf15524405b44837a481d43d81daddde3ff21fcbb8e9` | TLS backend for curl | OpenSSL license / Apache-2.0 (3.x) | built with curl | Built together with curl when OpenSSL backend is used | **Pinned** |
 | ALSA (libasound) | system package on Pi (exact version recorded at install) | Audio capture/playback (`audio_io`) | LGPL-2.1+ (system) | system | Required for USB mic/speaker I/O | **System dep** |
-| Doxygen | system tool (version recorded on build host) | API/contract docs gate | GPLv2 (tool) | tool-only | Required by tasks 1.9/7.8 | **Tooling** |
+| Doxygen | 1.9.8 (`1.9.8+ds-2ubuntu0.1`, Ubuntu noble; verified 2026-12-23) | API/contract docs gate (`scripts/check_docs.sh`) | GPLv2 (tool) | tool-only | Required by tasks 1.9/7.8 | **Tooling / verified** |
 
 ### SDK-provided / transinitive dependencies
 
@@ -84,17 +84,17 @@ Explicitly excluded: `fst`, `ncnn`, the virtual-house web UI.
 
 ## Models / artifacts (see `models/manifest.yaml`)
 
-| Role | ID / source | Size | Last update (source) | License | Notes |
+| Role | ID / source (pinned revision) | Exact bytes | Last update (source) | License | Notes |
 |---|---|---:|---|---|---|
-| Wake word «Гига Ёж» | `ai-sage/GigaEdge-Models` (spotter) | 11 MB (design) | 2026-11-26 | MIT | TFLite; confirm exact file/bytes on download |
-| EOU | `ai-sage/GigaEdge-Models` (eou) | 2 MB | 2026-11-26 | MIT | ONNX |
-| ASR GigaAM v4 e2e RNN-T int8 encoder | `ai-sage/GigaEdge-Models` (asr) | 249 MB | 2026-11-27 | MIT | ONNX; SDK demo uses this model family |
-| TTS VITS (2 RU voices) | `ai-sage/GigaEdge-Models` (tts) | 280 MB | 2026-11-26 | MIT + component notices | ONNX; 24 kHz output per SDK demo README |
-| Home LLM function_calling Q4_0 | `ai-sage/GigaEdge-LLM` (`function_calling/`) | 90.6 MB (model card) / 90.5 MB (design) | 2026-11-27 | MIT | GGUF `full-Q4_0`, includes 4 MTP heads; requires SDK-patched llama.cpp |
-| Chat LLM | `google/gemma-4-E2B-it` (QAT Q4_0 GGUF, design-selected) | ~2.62 GB | 2026-11-03 | Apache-2.0 / Gemma terms | Confirm exact HF file/revision before download |
-| Denoise (optional) | `ai-sage/GigaEdge-Enhance` `quality48` ONNX | 9 MB (design) / see card | 2026-11-25 | MIT | Optional; resamples 16kHz->48kHz->16kHz |
+| Wake word «Гига Ёж» | `ai-sage/GigaEdge-Models` `spotter` @ `d73a095e41605a0c943b3058d37b63e62c77fb5f` | 11,345,965 | 2026-11-26 | MIT | 3 files (TFLite + config + meta) |
+| EOU | `ai-sage/GigaEdge-Models` `eou` @ `d73a095` | 2,114,281 | 2026-11-26 | MIT | 3 files (ONNX + config + meta) |
+| ASR GigaAM v4 e2e RNN-T int8 encoder | `ai-sage/GigaEdge-Models` `asr` @ `d73a095` | 248,642,538 | 2026-11-27 | MIT | 6 files (ONNX + weights + config + vocab + meta + license) |
+| TTS VITS (2 RU voices) | `ai-sage/GigaEdge-Models` `tts` @ `d73a095` | 260,661,989 | 2026-11-26 | MIT + component notices | 45 files (ONNX + data + RU text dictionaries + licenses) |
+| Home LLM function_calling Q4_0 | `ai-sage/GigaEdge-LLM` `function_calling` @ `90f4c04fa7611ecec7f8c9294d2055cf5070befc` | 90,581,851 | 2026-11-27 | MIT | GGUF `full-Q4_0` + config + meta; requires SDK-patched llama.cpp |
+| Chat LLM | `google/gemma-4-E2B-it` `gemma-4-E2B-it-QAT-Q4_0.gguf` @ `4adf15748de9e1a0097b6274cee9c15836c41c37` | ~2,813,203,579 (unverified) | 2026-11-03 | Apache-2.0 / Gemma terms | Gated repo: exact filename/bytes pending authenticated download |
+| Denoise (optional) | `ai-sage/GigaEdge-Enhance` `quality48/onnx` @ `f1553bd1859bcef52d0037a0ebe4d17da293548e` | 9,068,688 | 2026-11-25 | MIT | 2 files; optional, resamples 16kHz->48kHz->16kHz |
 
-All `revision` fields in `models/manifest.yaml` are still `null` and must be pinned to HF commit SHAs before download; sizes marked "VERIFY on download" are placeholders from design D2.
+All revisions are pinned to Hugging Face commit SHAs in `models/manifest.yaml` (2026-12-23). Byte counts for the six ungated roles are from the pinned HF tree API and are verified against a clean download (task 1.6). Chat LLM remains gated pending operator HF token/terms acceptance.
 
 ## Known constraints extracted from studied docs
 
@@ -103,7 +103,7 @@ All `revision` fields in `models/manifest.yaml` are still `null` and must be pin
 - SDK offline assistant demo graph shape matches required pipeline: hotword/spotter -> EOU/ASR -> LLM tool calls -> TTS; models are split into submodels (`spotter`, `asr`, `eou`, `function_calling`, `tts`, etc.).
 - SDK build: `./tools/scripts/build_giga_edge.sh --target-os <os> --preset <path-to-preset>` then build the example; supports `linux_aarch64` cross-build with `tools/cmake/linux_aarch64.toolchain.cmake` and `GIGA_EDGE_SYSROOT`; macOS/Linux/Windows build deps listed in SDK README.
 - `tools/scripts/sdk_deps_info.cmake` derives the dependency list from the preset's modules and options, so `cmake/presets/voice_assistant.cmake` must use SDK variable names (`TFLITE_ENABLED`, `ONNXRUNTIME_ENABLED`, `USE_VITS_BACKEND`, `LLAMA_CPP_ENABLED`, `NCNN_ENABLED`).
-- Raspberry Pi 5 target is aarch64 Debian 13 in our environment; native build requires installing cmake/build deps (not present yet). Cross-build remains primary until native build is verified (design D8).
+- Raspberry Pi 5 target is aarch64 Debian 13 (glibc 2.41) in our environment; native build is abandoned (Pi freezes during compilation, design D8). The cross toolchain builds against an unprivileged Debian 13 trixie aarch64 sysroot (`~/.local-cross/trixie-sysroot`).
 
 ## Link-map audit status
 
