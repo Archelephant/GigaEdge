@@ -1,0 +1,2 @@
+# Download-time only. Runtime has no Python dependencies.
+huggingface_hub==0.36.0

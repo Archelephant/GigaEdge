@@ -2,21 +2,21 @@
 
 ## 1. Project skeleton, dependencies and test scaffolding
 
-- [ ] 1.1 Create the project tree (`app/`, `tests/`, `cmake/presets/`, `config/` including `tool_policy.defaults.yaml`, `deploy/`, `docs/`, `scripts/`, `models/manifest.yaml`) and verify every planned path exists in a tree listing
-- [ ] 1.2 Write `cmake/presets/voice_assistant.cmake` with only the modules and backends listed in design D1, and verify the configured build graph contains neither `fst` nor `ncnn`
-- [ ] 1.3 Add `requirements.txt` containing only `huggingface_hub`, and verify no runtime component imports Python
-- [ ] 1.4 Write `docs/dependencies.md` registering every direct dependency, SDK module, vendored dependency (yaml-cpp, ONNX Runtime, TensorFlow Lite, pinned llama.cpp fork, KleidiAI) and inference backend with exact version or commit, purpose, license, size impact and justification, and verify the link map contains no unregistered library
+- [x] 1.1 Create the project tree (`app/`, `tests/`, `cmake/presets/`, `config/` including `tool_policy.defaults.yaml`, `deploy/`, `docs/`, `scripts/`, `models/manifest.yaml`) and verify every planned path exists in a tree listing
+- [x] 1.2 Write `cmake/presets/voice_assistant.cmake` with only the modules and backends listed in design D1, and verify the configured build graph contains neither `fst` nor `ncnn` (verified via `tools/scripts/preset_ci_info.cmake` and `sdk_deps_info.cmake`)
+- [x] 1.3 Add `requirements.txt` containing only `huggingface_hub`, and verify no runtime component imports Python
+- [ ] 1.4 Write `docs/dependencies.md` registering every direct dependency, SDK module, vendored dependency (yaml-cpp, ONNX Runtime, TensorFlow Lite, pinned llama.cpp fork, KleidiAI) and inference backend with exact version or commit, purpose, license, size impact and justification, and verify the link map contains no unregistered library (register started; link-map verification blocked until real SDK build/link exists)
 - [ ] 1.5 Write `scripts/fetch_models.sh` with model identifiers, revisions and target subdirectories, and verify a clean download reproduces the documented sizes
 - [ ] 1.6 Write `models/manifest.yaml` with role, identifier, size, last-update date and license, and verify the manifest matches the downloaded bytes
-- [ ] 1.7 Add the manifest check that rejects a model older than twelve months or with an unexpected size, and verify it fails on a doctored entry
-- [ ] 1.8 Set up Catch2 and CTest with Debug, Release and coverage configurations, and verify a deliberately failing test fails the suite and a passing test succeeds
+- [x] 1.7 Add the manifest check that rejects a model older than twelve months or with an unexpected size, and verify it fails on a doctored entry
+- [x] 1.8 Set up Catch2 and CTest with Debug, Release and coverage configurations, and verify a deliberately failing test fails the suite and a passing test succeeds
 - [ ] 1.9 Add the Doxygen documentation standard (`WARN_IF_UNDOCUMENTED`, `WARN_AS_ERROR`) and `docs/review-checklist.md`, and verify an undocumented sample class fails the check
-- [ ] 1.10 Add `tests/coverage-exclusions.txt` and the coverage report wiring, and verify the report prints exclusions and enforces 100% functions, 80% lines and 70% branches on a sample module
+- [x] 1.10 Add `tests/coverage-exclusions.txt` and the coverage report wiring, and verify the report prints exclusions and enforces 100% functions, 80% lines and 70% branches on a sample module
 
 ## 2. SDK build and startup validation
 
-- [ ] 2.1 Cross-build the SDK with the `linux_aarch64` toolchain and a Pi OS sysroot, and verify `file` reports AArch64 for the host binary and shared libraries
-- [ ] 2.2 Install native build deps on the Pi (`ssh -o ProxyJump=slonik@213.171.26.59 -p2224 archelephant@localhost`: cmake, build-essential, ALSA dev, etc. per the SDK), build with the same preset and no cross toolchain, and record which build path succeeds with the exact commands
+- [ ] 2.1 Cross-build the SDK on the x86 stand (`ssh -o ProxyJump=slonik@213.171.26.59 -p2222 archelephant@localhost`) with the `linux_aarch64` toolchain and a Pi OS sysroot, and verify `file` reports AArch64 for the host binary and shared libraries
+- [ ] 2.2 (superseded by D8 update) Native Pi build abandoned: Pi freezes during compilation and SSH becomes unavailable (`Connection refused / stdio forwarding failed` on port 2224). Do not use Pi for builds; use cross-build instead.
 - [ ] 2.3 Implement startup validation of model files, audio devices and configuration, and verify a missing or unreadable model aborts with a message naming the file and expected location
 - [ ] 2.4 Verify the service refuses to start when the manifest and the files on disk disagree
 - [ ] 2.5 Unit-test configuration and denylist parsing for valid input, missing keys, unknown keys, oversized values, duplicate keys, invalid glob patterns, path traversal and wrong file permissions, and verify each case follows the specified accept/reject behaviour
@@ -87,9 +87,9 @@
 
 - [ ] 8.1 Create the `systemd` unit and environment file, and verify start, stop, restart and start-at-boot with `systemctl`
 - [ ] 8.2 Implement the release layout with a `current` symlink, and verify rollback to the previous release works without touching models
-- [ ] 8.3 Write `readme.md` with prerequisites, both build paths, model provisioning, audio configuration for the Zoran/Nogatech USB ID `0573:1573`, Home Assistant setup, the denylist schema and the `tool-policy check` / `sudoedit` / `systemctl reload` / log-grep commands, service installation, verification steps, quality-gate commands, coverage and documentation policy, dependency policy, the model table with dates, thread budget and troubleshooting; verify every command block runs as written
+- [ ] 8.3 Write `readme.md` with prerequisites, cross-build and GitHub promotion path only (native Pi build rejected in D8), model provisioning, audio configuration for the Zoran/Nogatech USB ID `0573:1573`, Home Assistant setup, the denylist schema and the `tool-policy check` / `sudoedit` / `systemctl reload` / log-grep commands, service installation, verification steps, quality-gate commands, coverage and documentation policy, dependency policy, the model table with dates, thread budget and troubleshooting; verify every command block runs as written
 - [ ] 8.4 Write the Pi smoke test (scripted WAV turn, one live turn and a `tool-policy check`) and verify a failing smoke test leaves the previous release active and the unit disabled
-- [ ] 8.5 Follow `readme.md` on a clean Pi OS image with a fresh user, confirm the audio device appears as USB ID `0573:1573`, record its actual sample rate with `arecord`, and verify a first voice turn completes without undocumented steps
+- [ ] 8.5 Follow `readme.md` on a clean Pi OS image with a fresh user, deploy the GitHub-published artifact from the cross-build stand, confirm the audio device appears as USB ID `0573:1573`, record its actual sample rate with `arecord`, and verify a first voice turn completes without undocumented steps
 - [ ] 8.6 Document log location, schema, rotation and turn extraction, and verify an operator can reconstruct one complete turn from the file
 
 ## 9. Integration, measurement and acceptance

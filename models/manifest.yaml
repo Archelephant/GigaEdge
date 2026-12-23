@@ -1,0 +1,89 @@
+version: 1
+policy:
+  max_age_months: 12
+  size_tolerance_bytes: 0
+  source_date_reference: "2026-12-16" # evaluation date for age checks
+
+# Sizes are expected bytes on disk after download/layout normalization.
+# For SDK part directories, size_bytes is the total bytes of required files listed.
+models:
+  - role: spotter
+    name: GigaEdge spotter (wake word "Гига Ёж")
+    source_repo: ai-sage/GigaEdge-Models
+    source_path: spotter
+    revision: "d73a095e41605a0c943b3058d37b63e62c77fb5f" # pinned 2026-12-23 (HF lastModified 2026-11-26T23:54:44Z)
+    last_updated: "2026-11-26"
+    license: MIT
+    format: tflite
+    size_bytes: 11534336 # 11 MB (design D2) - VERIFY on download
+    required: true
+    notes: "Wake word spotting; exact file list confirmed during SDK model import."
+
+  - role: eou
+    name: GigaEdge end-of-utterance
+    source_repo: ai-sage/GigaEdge-Models
+    source_path: eou
+    revision: "d73a095e41605a0c943b3058d37b63e62c77fb5f" # pinned 2026-12-23
+    last_updated: "2026-11-26"
+    license: MIT
+    format: onnx
+    size_bytes: 2097152 # 2 MB (design D2) - VERIFY on download
+    required: true
+
+  - role: asr
+    name: GigaAM v4 e2e RNN-T (int8 encoder)
+    source_repo: ai-sage/GigaEdge-Models
+    source_path: asr
+    revision: "d73a095e41605a0c943b3058d37b63e62c77fb5f" # pinned 2026-12-23
+    last_updated: "2026-11-27"
+    license: MIT
+    format: onnx
+    size_bytes: 261095424 # 249 MB (design D2) - VERIFY on download
+    required: true
+
+  - role: tts
+    name: GigaEdge TTS VITS (2 RU voices)
+    source_repo: ai-sage/GigaEdge-Models
+    source_path: tts
+    revision: "d73a095e41605a0c943b3058d37b63e62c77fb5f" # pinned 2026-12-23
+    last_updated: "2026-11-26"
+    license: "MIT (plus component notices)"
+    format: onnx
+    size_bytes: 293601280 # 280 MB (design D2) - VERIFY on download
+    required: true
+
+  - role: llm_home
+    name: GigaEdge LLM function_calling full-Q4_0 (with 4 MTP heads)
+    source_repo: ai-sage/GigaEdge-LLM
+    source_path: function_calling
+    revision: "90f4c04fa7611ecec7f8c9294d2055cf5070befc" # pinned 2026-12-23 (HF lastModified 2026-11-27T01:18:38Z)
+    last_updated: "2026-11-27"
+    license: MIT
+    format: gguf
+    size_bytes: 94961664 # 90.6 MB per model card / ~90.5 MB design - VERIFY on download
+    required: true
+    notes: "Requires SDK-patched llama.cpp (SWA, gpt-4o pretokenizer, fused MTP)."
+
+  - role: llm_chat
+    name: Gemma 4 E2B IT QAT Q4_0 GGUF
+    source_repo: google/gemma-4-E2B-it
+    source_path: gemma-4-E2B-it-QAT-Q4_0.gguf # CONFIRM exact filename before download (not exposed via unauthenticated HF API in this environment)
+    revision: "4adf15748de9e1a0097b6274cee9c15836c41c37" # pinned 2026-12-23 (HF lastModified 2026-11-03T16:10:29Z); gated repo may require HF token
+    last_updated: "2026-11-03"
+    license: "Apache-2.0 / Gemma Terms of Use"
+    format: gguf
+    size_bytes: 2813203579 # ~2.62 GB (design D2) - VERIFY exact file/bytes on authenticated download
+    required: true
+    notes: "Chat fallback only; no tool calls. Gated HF repo: download may require accepted terms + HF token; verify exact filename/bytes on first real download."
+
+  - role: enhance
+    name: GigaEdge Enhance quality48
+    source_repo: ai-sage/GigaEdge-Enhance
+    source_path: quality48/onnx
+    revision: "f1553bd1859bcef52d0037a0ebe4d17da293548e" # pinned 2026-12-23 (HF lastModified 2026-11-25T21:45:29Z)
+    last_updated: "2026-11-25"
+    license: MIT
+    format: onnx
+    size_bytes: 9437184 # 9 MB (design D2) - VERIFY on download
+    required: false
+    notes: "Optional; enable only if CPU budget allows (task 9.1)."

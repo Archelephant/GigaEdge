@@ -1,0 +1,6 @@
+# Coverage exclusions (project policy: third-party/build artifacts only).
+# One glob pattern per line, matched against source/gcov paths.
+*/_deps/*
+*/third_party/*
+*/tests/*
+/usr/include/*

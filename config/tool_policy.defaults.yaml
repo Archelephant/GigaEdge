@@ -1,0 +1,5 @@
+version: 1
+denied_domains: []        # e.g. shell_command, python_script
+denied_services: []       # exact "domain.service" names
+denied_entities: []       # exact entity_id values
+denied_patterns: []       # glob-like patterns, e.g. "script.*"
